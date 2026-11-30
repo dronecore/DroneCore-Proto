@@ -96,8 +96,10 @@ service MissionRawService {
      * Supported:
      * - Waypoints
      * - Survey
-     * Not supported:
      * - Structure Scan
+     * - Fixed-wing and VTOL landing patterns
+     * Not supported:
+     * - Corridor Scan
      */
     rpc ImportQgroundcontrolMission(ImportQgroundcontrolMissionRequest) returns(ImportQgroundcontrolMissionResponse) { option (mavsdk.options.async_type) = SYNC; }
     /*
@@ -106,8 +108,10 @@ service MissionRawService {
      * Supported:
      * - Waypoints
      * - Survey
-     * Not supported:
      * - Structure Scan
+     * - Fixed-wing and VTOL landing patterns
+     * Not supported:
+     * - Corridor Scan
      */
     rpc ImportQgroundcontrolMissionFromString(ImportQgroundcontrolMissionFromStringRequest) returns(ImportQgroundcontrolMissionFromStringResponse) { option (mavsdk.options.async_type) = SYNC; }
     /*
