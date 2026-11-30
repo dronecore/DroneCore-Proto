@@ -91,6 +91,24 @@ service MissionRawService {
      */
     rpc SubscribeMissionChanged(SubscribeMissionChangedRequest) returns(stream MissionChangedResponse) { option (mavsdk.options.async_type) = ASYNC; }
     /*
+     * Subscribes to geofence changed.
+     *
+     * This notification can be used to be informed if the geofence has
+     * been uploaded or changed by a ground station or companion computer.
+     *
+     * @param callback Callback to notify about change.
+     */
+    rpc SubscribeGeofenceChanged(SubscribeGeofenceChangedRequest) returns(stream GeofenceChangedResponse) { option (mavsdk.options.async_type) = ASYNC; }
+    /*
+     * Subscribes to rally points changed.
+     *
+     * This notification can be used to be informed if the rally points have
+     * been uploaded or changed by a ground station or companion computer.
+     *
+     * @param callback Callback to notify about change.
+     */
+    rpc SubscribeRallyPointsChanged(SubscribeRallyPointsChangedRequest) returns(stream RallyPointsChangedResponse) { option (mavsdk.options.async_type) = ASYNC; }
+    /*
      * Import a QGroundControl missions in JSON .plan format, from a file.
      *
      * Supported:
@@ -221,6 +239,16 @@ message MissionProgressResponse {
 message SubscribeMissionChangedRequest {}
 message MissionChangedResponse {
     bool mission_changed = 1; // Mission has changed
+}
+
+message SubscribeGeofenceChangedRequest {}
+message GeofenceChangedResponse {
+    bool geofence_changed = 1; // Geofence has changed
+}
+
+message SubscribeRallyPointsChangedRequest {}
+message RallyPointsChangedResponse {
+    bool rally_points_changed = 1; // Rally points have changed
 }
 
 message ImportQgroundcontrolMissionRequest {
