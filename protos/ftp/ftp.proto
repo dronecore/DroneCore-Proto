@@ -19,12 +19,30 @@ service FtpService {
         option (mavsdk.options.is_finite) = true;
     }
     /*
+     * Cancels the downloads started with this plugin: the one in progress and the queued ones.
+     *
+     * Returns Success, also if there is nothing to cancel. The callback of each
+     * cancelled download is called once with Cancelled: a queued one right away,
+     * the one in progress once the vehicle has closed the file or stopped
+     * answering. The partially downloaded local file is deleted.
+     */
+    rpc CancelDownload(CancelDownloadRequest) returns(CancelDownloadResponse) { option (mavsdk.options.async_type) = SYNC; }
+    /*
      * Uploads local file to remote directory.
      */
     rpc SubscribeUpload(SubscribeUploadRequest) returns(stream UploadResponse) {
         option (mavsdk.options.async_type) = ASYNC;
         option (mavsdk.options.is_finite) = true;
     }
+    /*
+     * Cancels the uploads started with this plugin: the one in progress and the queued ones.
+     *
+     * Returns Success, also if there is nothing to cancel. The callback of each
+     * cancelled upload is called once with Cancelled: a queued one right away,
+     * the one in progress once the vehicle has closed the file or stopped
+     * answering. The partially written file stays on the vehicle.
+     */
+    rpc CancelUpload(CancelUploadRequest) returns(CancelUploadResponse) { option (mavsdk.options.async_type) = SYNC; }
     /*
      * Lists items from a remote directory.
      */
@@ -65,6 +83,11 @@ message DownloadResponse {
     ProgressData progress_data = 2; // The progress data if result is next
 }
 
+message CancelDownloadRequest {}
+message CancelDownloadResponse {
+    FtpResult ftp_result = 1;
+}
+
 message SubscribeUploadRequest {
     string local_file_path = 1; // The local file path to upload.
     string remote_dir = 2; // The remote directory to upload to.
@@ -72,6 +95,11 @@ message SubscribeUploadRequest {
 message UploadResponse {
     FtpResult ftp_result = 1;
     ProgressData progress_data = 2; // The progress data if result is next
+}
+
+message CancelUploadRequest {}
+message CancelUploadResponse {
+    FtpResult ftp_result = 1;
 }
 
 message ListDirectoryRequest {
@@ -172,6 +200,7 @@ message FtpResult {
         RESULT_PROTOCOL_ERROR = 11; // General protocol error
         RESULT_NO_SYSTEM = 12; // No system connected
         RESULT_DIRECTORY_NOT_EMPTY = 13; // Directory is not empty
+        RESULT_CANCELLED = 14; // Transfer was cancelled
     }
 
     Result result = 1; // Result enum value
